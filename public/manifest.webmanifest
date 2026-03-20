@@ -1,0 +1,17 @@
+{
+  "name": "Mangi Cattle Pro Management",
+  "short_name": "CattlePro",
+  "description": "Professional Cattle Farm Management System",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#18181b",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/1998/1998610.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

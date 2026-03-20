@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "System user profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "username": { "type": "string" },
+        "role": { "type": "string", "enum": ["Admin", "User"] }
+      },
+      "required": ["uid", "username", "role"]
+    },
+    "Cattle": {
+      "title": "Cattle",
+      "description": "Cattle inventory record",
+      "type": "object",
+      "properties": {
+        "tag_id": { "type": "string" },
+        "name": { "type": "string" },
+        "age": { "type": "number" },
+        "breed": { "type": "string" },
+        "gender": { "type": "string", "enum": ["Male", "Female"] },
+        "weight": { "type": "number" },
+        "health_status": { "type": "string" },
+        "vaccination_status": { "type": "string" },
+        "feeding_schedule": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "slaughtered", "sold"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tag_id", "name", "breed", "gender", "status"]
+    },
+    "HealthRecord": {
+      "title": "HealthRecord",
+      "description": "Medical record for cattle",
+      "type": "object",
+      "properties": {
+        "cattle_id": { "type": "string" },
+        "disease": { "type": "string" },
+        "symptoms": { "type": "string" },
+        "treatment": { "type": "string" },
+        "medicine": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" }
+      },
+      "required": ["cattle_id", "disease", "date"]
+    },
+    "Finance": {
+      "title": "Finance",
+      "description": "Financial transaction",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["Income", "Expense"] },
+        "category": { "type": "string" },
+        "amount": { "type": "number" },
+        "description": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "amount", "date"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/cattle/{cattleId}": {
+      "schema": "Cattle",
+      "description": "Cattle inventory"
+    },
+    "/health_records/{recordId}": {
+      "schema": "HealthRecord",
+      "description": "Health records"
+    },
+    "/finance/{transactionId}": {
+      "schema": "Finance",
+      "description": "Financial transactions"
+    }
+  }
+}
